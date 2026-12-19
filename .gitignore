@@ -3,3 +3,8 @@ node_modules/
 .env.*
 *.log
 .DS_Store
+# generated test harness modules (rebuilt by the suites on first run)
+tests/engine-under-test.mjs
+tests/engine-live.mjs
+tests/engine-live-jira.mjs
+tests/rovo-under-test.mjs
