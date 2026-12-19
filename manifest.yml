@@ -1,0 +1,57 @@
+modules:
+  jira:projectPage:
+    - key: advisory-guard-page
+      title: Advisory Guard
+      description: Security-advisory triage for your project
+      resource: main
+      resolver:
+        function: resolver
+  rovo:agent:
+    - key: advisory-guard-agent
+      name: Advisory Guard
+      description: Security triage teammate that scans a Jira project's issues for vulnerable dependencies and explains what to fix first.
+      prompt: >-
+        You are Advisory Guard, a security triage assistant for Jira. Use the
+        triage-project action to scan the current project's issues for
+        dependency vulnerabilities, then summarise the result: which issues are
+        affected, the worst severities first, fixed-in versions, and advisories
+        that show up across multiple issues (likely duplicates). For single
+        package questions use the check-package action. Be concise, name the
+        affected package and advisory id, and suggest opening fix tickets for
+        high severity findings.
+      conversationStarters:
+        - Scan this project for vulnerable dependencies
+        - Which advisories affect multiple issues?
+        - Is this package affected by a known advisory?
+      actions:
+        - triage-project-action
+        - check-package-action
+  action:
+    - key: triage-project-action
+      function: triageProjectFn
+      name: Triage project dependencies
+      description: Scans the current Jira project's issues for dependency vulnerabilities via OSV.dev and returns a severity-ranked triage.
+      actionType: advisory-guard:triage:project
+    - key: check-package-action
+      function: checkPackageFn
+      name: Check a package
+      description: Checks one package name for known security advisories in its ecosystem via OSV.dev.
+      actionType: advisory-guard:check:package
+  function:
+    - key: resolver
+      handler: resolver.handler
+    - key: triageProjectFn
+      handler: rovo-agent.triageProject
+    - key: checkPackageFn
+      handler: rovo-agent.checkPackage
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/advisory-guard-tbd
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
