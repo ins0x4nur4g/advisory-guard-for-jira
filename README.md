@@ -68,6 +68,9 @@ Jira REST API v3 via `api.asUser()`.
 
 ## Status
 
-In development for Codegeist 2026 (submission deadline Dec 22, 2026,
-12:00 pm PT). Engine and agent fully built and tested; deploy and demo
-recording pending.
+Live and installed. Deployed to the Forge production environment (v2.0.0)
+and installed on the demo site `advisoryguard2026.atlassian.net`
+(Standard Jira trial). Project KAN "My Kanban Space" is the demo board:
+open a project's sidebar tab "Advisory Guard" to run triage, or ask the
+"Advisory Guard" Rovo agent. Submitted to Codegeist 2026 (deadline Dec 22,
+2026, 12:00 pm PT).
