@@ -4,12 +4,14 @@ modules:
       title: Advisory Guard
       description: Security-advisory triage for your project
       resource: main
+      render: native
       resolver:
         function: resolver
   rovo:agent:
     - key: advisory-guard-agent
       name: Advisory Guard
-      description: Security triage teammate that scans a Jira project's issues for vulnerable dependencies and explains what to fix first.
+      description: Security triage teammate that scans a Jira project's issues for
+        vulnerable dependencies and explains what to fix first.
       prompt: >-
         You are Advisory Guard, a security triage assistant for Jira. Use the
         triage-project action to scan the current project's issues for
@@ -30,12 +32,14 @@ modules:
     - key: triage-project-action
       function: triageProjectFn
       name: Triage project dependencies
-      description: Scans the current Jira project's issues for dependency vulnerabilities via OSV.dev and returns a severity-ranked triage.
+      description: Scans the current Jira project's issues for dependency
+        vulnerabilities via OSV.dev and returns a severity-ranked triage.
       actionType: advisory-guard:triage:project
     - key: check-package-action
       function: checkPackageFn
       name: Check a package
-      description: Checks one package name for known security advisories in its ecosystem via OSV.dev.
+      description: Checks one package name for known security advisories in its
+        ecosystem via OSV.dev.
       actionType: advisory-guard:check:package
   function:
     - key: resolver
@@ -50,8 +54,12 @@ resources:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/advisory-guard-tbd
+  id: ari:cloud:ecosystem::app/46459efb-f6ca-4ec5-a0ba-fa373718a8b0
 permissions:
   scopes:
     - read:jira-work
     - write:jira-work
+  external:
+    fetch:
+      backend:
+        - address: https://api.osv.dev/v1/query
